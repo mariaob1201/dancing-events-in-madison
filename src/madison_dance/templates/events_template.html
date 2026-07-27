@@ -335,7 +335,15 @@
 </div>
 
 <script>
-  const DATA = __EVENTS_JSON__;
+  // `madison-dance render` replaces __EVENTS_JSON__ with the real export.
+  // If this file is opened directly (template never substituted), fall back
+  // to an empty dataset instead of throwing and blanking the whole page.
+  let DATA;
+  try {
+    DATA = __EVENTS_JSON__;
+  } catch (e) {
+    DATA = { generated_at: null, count: 0, events: [] };
+  }
 
   // Fixed categorical order — mirrors the CVD-validated 8-hue set. "other"
   // stays a neutral dot rather than an invented 9th hue.

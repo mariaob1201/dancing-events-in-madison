@@ -48,9 +48,9 @@ madison-dance similar --event-id <id> --top-k 5   # find similar events
 
 `site/index.html` is a self-contained static page — a "dance card" list of upcoming events, filterable by dance style, with a search box and a link out to each organizer's own listing. It's regenerated from whatever's in `events.db` at the time (`export` then `render`), so it always reflects the last `fetch`/`tag`/`embed` run. No API keys or server needed to view it — just open the file.
 
-Two known display quirks worth knowing about, both from the source data rather than the pipeline:
-- Some events on the contra dance calendar carry inconsistent timezone info (a mix of `TZID=America/Chicago` and bare UTC timestamps), which can shift a display time by several hours for the events affected. Not yet fixed — see `Event.all_day` discussion in git history / ask if you want this tightened up.
-- A midnight (`12:00 AM`) start time is treated as a signal the source event was date-only (e.g. a weekend festival like "Squirrel Moon") and the clock time is hidden rather than shown as a misleading literal time.
+Two known data quirks worth knowing about, from the source calendars rather than the pipeline:
+- Some events on the contra dance calendar carry inconsistent timezone info (a mix of `TZID=America/Chicago` and bare UTC timestamps), which can shift the displayed local time by a few hours for the events affected. Not fixed yet — it would need the ingestion layer to track whether each event's original timestamp was zone-aware or an all-day date, and localize accordingly. Flag it if it's worth prioritizing.
+- A midnight (`12:00 AM`) start time is treated as a signal the source event was date-only (e.g. a weekend festival like "Squirrel Moon") and the clock time is hidden in the UI rather than shown as a misleading literal time.
 
 ## Running it
 
