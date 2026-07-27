@@ -9,6 +9,8 @@ config/sources.yaml  --fetch-->  data/raw/<source>/<timestamp>.json  --build--> 
                                   (append-only, source of truth)                 (events, tags, embeddings)
                                                                                           |
                                                                               tag (Claude) + embed (Voyage)
+                                                                                          |
+                                                                          export (JSON) --> render (static HTML)
 ```
 
 - **Raw snapshots are the source of truth.** Every `fetch` run writes a new timestamped JSON file per source and never overwrites one. `build` is a pure function of everything under `data/raw/` — delete `data/processed/events.db` and rerun `build` to reconstruct it from scratch.
@@ -35,14 +37,30 @@ madison-dance fetch      # pull all enabled sources, write raw snapshots
 madison-dance build      # upsert raw snapshots into data/processed/events.db
 madison-dance tag        # classify untagged events by music type (Claude)
 madison-dance embed      # generate embeddings for un-embedded events (Voyage)
-madison-dance run-all    # fetch + build + tag + embed, in order (used by CI)
+madison-dance export     # write upcoming events (+ tags) to data/processed/events_export.json
+madison-dance render     # turn that export into site/index.html — open it in any browser
+madison-dance run-all    # fetch + build + tag + embed + export + render, in order (used by CI)
 
 madison-dance similar --event-id <id> --top-k 5   # find similar events
 ```
 
-## Scheduling
+## Browsing events
 
-`.github/workflows/pull-events.yml` runs `run-all` daily, commits new raw snapshots back to the repo, and caches `data/processed/events.db` between runs so tags/embeddings aren't recomputed for events already processed. Set the `ANTHROPIC_API_KEY` / `VOYAGE_API_KEY` / `EVENTBRITE_TOKEN` repo secrets for it to work.
+`site/index.html` is a self-contained static page — a "dance card" list of upcoming events, filterable by dance style, with a search box and a link out to each organizer's own listing. It's regenerated from whatever's in `events.db` at the time (`export` then `render`), so it always reflects the last `fetch`/`tag`/`embed` run. No API keys or server needed to view it — just open the file.
+
+Two known display quirks worth knowing about, both from the source data rather than the pipeline:
+- Some events on the contra dance calendar carry inconsistent timezone info (a mix of `TZID=America/Chicago` and bare UTC timestamps), which can shift a display time by several hours for the events affected. Not yet fixed — see `Event.all_day` discussion in git history / ask if you want this tightened up.
+- A midnight (`12:00 AM`) start time is treated as a signal the source event was date-only (e.g. a weekend festival like "Squirrel Moon") and the clock time is hidden rather than shown as a misleading literal time.
+
+## Running it
+
+`.github/workflows/pull-events.yml` is manual-trigger only (`workflow_dispatch`) — run it from the Actions tab, or `gh workflow run pull-events.yml`, whenever you want a fresh pull. It commits new raw snapshots back to the repo and caches `data/processed/events.db` between runs so tags/embeddings aren't recomputed for events already processed. Set the `ANTHROPIC_API_KEY` / `VOYAGE_API_KEY` / `EVENTBRITE_TOKEN` repo secrets for it to work. Add a `schedule:` cron block back to the workflow's `on:` section if you later want it to run automatically.
+
+## Current sources
+
+- **`madison_contra_dance`** (enabled) — Wil-Mar Neighborhood Center contra dance, pulled from its public Google Calendar feed. Verified working.
+- **`madison_west_coast_swing_club`** (disabled) — the calendar embedded on mwcsc.org turned out to be someone's personal Google Calendar, not a maintained club feed (zero real events in the next 90 days, plus personal reminders unrelated to the club). Left in the config, disabled, as a reminder not to re-add it as-is.
+- Madison Tango Society and Madison salsa events (The Capitol Social) were researched but aren't wired up — see the comments in `config/sources.yaml` for why and what it'd take.
 
 ## Music-type taxonomy
 

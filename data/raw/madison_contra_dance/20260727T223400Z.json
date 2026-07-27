@@ -1,0 +1,121 @@
+[
+  {
+    "id": "3f90d9ba9a4bc5ec",
+    "source": "madison_contra_dance",
+    "source_id": "2ha36gmelpmmbvip66c7kopp9d@google.com",
+    "title": "Contra Dance: Band/Caller TBD",
+    "description": "",
+    "start": "2026-09-30T00:30:00+00:00",
+    "end": "2026-09-30T02:30:00+00:00",
+    "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA",
+    "venue_address": "",
+    "city": "Madison",
+    "url": "https://www.madisoncontra.org/",
+    "fetched_at": "2026-07-27T22:33:59.999359+00:00",
+    "raw": {
+      "ics_uid": "2ha36gmelpmmbvip66c7kopp9d@google.com"
+    }
+  },
+  {
+    "id": "2156758a35cac3ca",
+    "source": "madison_contra_dance",
+    "source_id": "4k1828dkkug4ssle9nmvbk4g3u_R20260715T003000@google.com",
+    "title": "NO Contra Dance - Fall Primary Election",
+    "description": "<a href=\"https://www.cityofmadison.com/clerk/elections-voting\">City of Madison election website</a>",
+    "start": "2026-08-11T19:30:00-05:00",
+    "end": "2026-08-11T21:30:00-05:00",
+    "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA",
+    "venue_address": "",
+    "city": "Madison",
+    "url": "https://www.madisoncontra.org/",
+    "fetched_at": "2026-07-27T22:33:59.999378+00:00",
+    "raw": {
+      "ics_uid": "4k1828dkkug4ssle9nmvbk4g3u_R20260715T003000@google.com"
+    }
+  },
+  {
+    "id": "d441bde46360534f",
+    "source": "madison_contra_dance",
+    "source_id": "dc5b4rv5p92tjarb093ms9hupg@google.com",
+    "title": "NO Contra Dance - election date",
+    "description": "",
+    "start": "2026-11-03T19:30:00-06:00",
+    "end": "2026-11-03T21:30:00-06:00",
+    "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA",
+    "venue_address": "",
+    "city": "Madison",
+    "url": "https://www.madisoncontra.org/",
+    "fetched_at": "2026-07-27T22:33:59.999421+00:00",
+    "raw": {
+      "ics_uid": "dc5b4rv5p92tjarb093ms9hupg@google.com"
+    }
+  },
+  {
+    "id": "2fc36b8ff1b5a858",
+    "source": "madison_contra_dance",
+    "source_id": "73jntaeuhu7gq9u58m71hnmine_R20260729T003000@google.com",
+    "title": "Contra Dance: ravenswing with guest caller Sarah Kaiser",
+    "description": "",
+    "start": "2026-07-28T19:30:00-05:00",
+    "end": "2026-07-28T21:30:00-05:00",
+    "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA",
+    "venue_address": "",
+    "city": "Madison",
+    "url": "https://www.madisoncontra.org/",
+    "fetched_at": "2026-07-27T22:33:59.999425+00:00",
+    "raw": {
+      "ics_uid": "73jntaeuhu7gq9u58m71hnmine_R20260729T003000@google.com"
+    }
+  },
+  {
+    "id": "5fcb8ac61a5b9bc3",
+    "source": "madison_contra_dance",
+    "source_id": "06c3p5qnsftnukt89skk89rdnn@google.com",
+    "title": "Squirrel Moon",
+    "description": "See squirrelmoon.org for details!",
+    "start": "2026-09-18T00:00:00+00:00",
+    "end": "2026-09-21T00:00:00+00:00",
+    "venue_name": "Folklore Village, 3210 Co Rd BB, Dodgeville, WI 53533, USA",
+    "venue_address": "",
+    "city": "Madison",
+    "url": "https://www.madisoncontra.org/",
+    "fetched_at": "2026-07-27T22:33:59.999508+00:00",
+    "raw": {
+      "ics_uid": "06c3p5qnsftnukt89skk89rdnn@google.com"
+    }
+  },
+  {
+    "id": "dae942e386d2b4f6",
+    "source": "madison_contra_dance",
+    "source_id": "63gr5po3jphir8a4191rovqfvv_R20260819T003000@google.com",
+    "title": "Contra Dance: Band/Caller TBD",
+    "description": "",
+    "start": "2026-08-18T19:30:00-05:00",
+    "end": "2026-08-18T21:30:00-05:00",
+    "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA",
+    "venue_address": "",
+    "city": "Madison",
+    "url": "https://www.madisoncontra.org/",
+    "fetched_at": "2026-07-27T22:33:59.999597+00:00",
+    "raw": {
+      "ics_uid": "63gr5po3jphir8a4191rovqfvv_R20260819T003000@google.com"
+    }
+  },
+  {
+    "id": "2fc36b8ff1b5a858",
+    "source": "madison_contra_dance",
+    "source_id": "73jntaeuhu7gq9u58m71hnmine_R20260729T003000@google.com",
+    "title": "Contra Dance: Band/Caller TBD",
+    "description": "",
+    "start": "2026-07-28T19:30:00-05:00",
+    "end": "2026-07-28T21:30:00-05:00",
+    "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA",
+    "venue_address": "",
+    "city": "Madison",
+    "url": "https://www.madisoncontra.org/",
+    "fetched_at": "2026-07-27T22:33:59.999659+00:00",
+    "raw": {
+      "ics_uid": "73jntaeuhu7gq9u58m71hnmine_R20260729T003000@google.com"
+    }
+  }
+]

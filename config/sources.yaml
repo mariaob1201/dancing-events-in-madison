@@ -29,5 +29,39 @@
 #   type: eventbrite
 #   enabled: false
 #   organizer_id: "REPLACE_ME"
+#
+# --- Not wired up yet, but worth revisiting ---------------------------------
+# - Madison Tango Society (madisontango.org/schedule) — real schedule, but the
+#   site runs on OfferingTree with no exposed feed; would need an html recipe
+#   with selectors pulled from its actual rendered markup.
+# - The Capitol Social / salsa (salsamadison.net/calendar) — Squarespace page
+#   renders empty server-side; events are mostly linked out to Facebook, which
+#   isn't reliably scrapable. Better to source these from Facebook manually or
+#   look for the organizer's own recurring calendar if they publish one.
 
-sources: []
+sources:
+  - name: madison_contra_dance
+    type: ical
+    enabled: true
+    url: "https://calendar.google.com/calendar/ical/madisoncontradance%40gmail.com/public/basic.ics"
+    since_days_ago: 1
+    # Individual VEVENTs on this feed carry no per-event URL, so link out to
+    # the org's own site instead of the raw .ics feed.
+    event_url_fallback: "https://www.madisoncontra.org/"
+    # Display-only fallback (see export.py) for events not yet Claude-tagged —
+    # not a substitute for real tagging, just keeps the UI from showing
+    # "unclassified" for a source that's obviously one style.
+    default_music_type: contra_folk
+
+  # Disabled: this calendar (embedded on mwcsc.org/calendar/) turned out to be
+  # someone's personal Google Calendar, not a maintained club feed — it has
+  # zero real events in the next 90 days and includes personal reminders
+  # unrelated to the club (e.g. "Send Ted Christmas Card?"). Leave off until
+  # a genuinely club-owned, actively-updated calendar is found.
+  - name: madison_west_coast_swing_club
+    type: ical
+    enabled: false
+    url: "https://calendar.google.com/calendar/ical/noexcuse41%40gmail.com/public/basic.ics"
+    since_days_ago: 1
+    exclude_keywords:
+      - "board meeting"

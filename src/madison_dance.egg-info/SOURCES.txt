@@ -3,7 +3,9 @@ pyproject.toml
 src/madison_dance/__init__.py
 src/madison_dance/cli.py
 src/madison_dance/embeddings.py
+src/madison_dance/export.py
 src/madison_dance/models.py
+src/madison_dance/render.py
 src/madison_dance/storage.py
 src/madison_dance/tagging.py
 src/madison_dance.egg-info/PKG-INFO

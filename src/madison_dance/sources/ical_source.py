@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import requests
 from icalendar import Calendar
@@ -28,6 +28,17 @@ class ICalSource(Source):
             events whose title+description contain at least one are kept.
             Use this when pulling from a general venue calendar rather than
             a dance-only one.
+        exclude_keywords: optional list of case-insensitive substrings; events
+            matching any of these are dropped. Use this to filter out internal
+            admin entries (e.g. "board meeting") on a club's own calendar.
+        since_days_ago: optional int; drop events that started more than this
+            many days ago. Calendars that go back years (a club's whole
+            history) otherwise get pulled in full on every fetch, which is
+            wasted downstream cost once tagging/embedding runs on each event.
+        event_url_fallback: optional URL used when an individual VEVENT has no
+            `URL` property (the common case). Without this, events fall back
+            to the .ics feed URL itself — technically a link, but useless to
+            a human. Point it at the org's homepage or events page instead.
     """
 
     def __init__(self, config: dict):
@@ -40,18 +51,30 @@ class ICalSource(Source):
         cal = Calendar.from_ical(resp.content)
 
         keywords = [k.lower() for k in self.config.get("keywords", [])]
+        exclude_keywords = [k.lower() for k in self.config.get("exclude_keywords", [])]
+        since_days_ago = self.config.get("since_days_ago")
+        cutoff = (
+            datetime.now(timezone.utc) - timedelta(days=since_days_ago)
+            if since_days_ago is not None
+            else None
+        )
+
         events: list[Event] = []
         for component in cal.walk("VEVENT"):
             title = str(component.get("summary", ""))
             description = str(component.get("description", ""))
+            haystack = f"{title.lower()} {description.lower()}"
 
-            if keywords and not any(
-                kw in title.lower() or kw in description.lower() for kw in keywords
-            ):
+            if keywords and not any(kw in haystack for kw in keywords):
+                continue
+            if exclude_keywords and any(kw in haystack for kw in exclude_keywords):
+                continue
+
+            start = _to_datetime(component.get("dtstart").dt)
+            if cutoff is not None and start < cutoff:
                 continue
 
             uid = str(component.get("uid", "")) or f"{title}:{component.get('dtstart').dt}"
-            start = _to_datetime(component.get("dtstart").dt)
             dtend = component.get("dtend")
             end = _to_datetime(dtend.dt) if dtend else None
             location = str(component.get("location", ""))
@@ -65,7 +88,9 @@ class ICalSource(Source):
                     start=start,
                     end=end,
                     venue_name=location,
-                    url=str(component.get("url", "")) or self.config["url"],
+                    url=str(component.get("url", ""))
+                    or self.config.get("event_url_fallback")
+                    or self.config["url"],
                     raw={"ics_uid": uid},
                 )
             )

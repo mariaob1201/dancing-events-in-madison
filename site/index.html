@@ -1,0 +1,517 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Madison Dance Card</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #eef0e7;
+    --card: #f8f9f4;
+    --card-border: rgba(24, 34, 38, 0.12);
+    --ink: #182226;
+    --ink-secondary: #52605c;
+    --ink-muted: #838f89;
+    --accent: #b8721a;
+    --accent-soft: rgba(184, 114, 26, 0.14);
+    --divider: rgba(24, 34, 38, 0.1);
+    --chip-bg: rgba(24, 34, 38, 0.05);
+    --chip-bg-active: #182226;
+    --chip-ink-active: #f8f9f4;
+    --shadow: 0 1px 2px rgba(24, 34, 38, 0.06), 0 8px 24px rgba(24, 34, 38, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --bg: #141a1d;
+      --card: #1b2226;
+      --card-border: rgba(241, 239, 233, 0.1);
+      --ink: #f1efe9;
+      --ink-secondary: #a9b7b2;
+      --ink-muted: #6e7a75;
+      --accent: #f0a83c;
+      --accent-soft: rgba(240, 168, 60, 0.16);
+      --divider: rgba(241, 239, 233, 0.1);
+      --chip-bg: rgba(241, 239, 233, 0.07);
+      --chip-bg-active: #f1efe9;
+      --chip-ink-active: #14191c;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141a1d;
+    --card: #1b2226;
+    --card-border: rgba(241, 239, 233, 0.1);
+    --ink: #f1efe9;
+    --ink-secondary: #a9b7b2;
+    --ink-muted: #6e7a75;
+    --accent: #f0a83c;
+    --accent-soft: rgba(240, 168, 60, 0.16);
+    --divider: rgba(241, 239, 233, 0.1);
+    --chip-bg: rgba(241, 239, 233, 0.07);
+    --chip-bg-active: #f1efe9;
+    --chip-ink-active: #14191c;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1.title {
+    margin: 0 0 14px;
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: clamp(34px, 6vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .tagline {
+    margin: 0 0 28px;
+    max-width: 54ch;
+    color: var(--ink-secondary);
+    font-size: 16px;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 28px;
+    padding: 18px 0 28px;
+    border-top: 1px solid var(--divider);
+    border-bottom: 1px solid var(--divider);
+    margin-bottom: 28px;
+  }
+
+  .meta-stat strong {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 22px;
+    margin-right: 6px;
+  }
+
+  .meta-stat span, .meta-updated {
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  .meta-updated { margin-left: auto; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1 1 auto;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--card-border);
+    background: var(--chip-bg);
+    color: var(--ink-secondary);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--ink); }
+  .chip.is-active {
+    background: var(--chip-bg-active);
+    color: var(--chip-ink-active);
+    border-color: var(--chip-bg-active);
+  }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .chip .count {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+
+  #search {
+    flex: 0 1 220px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  #search:focus-visible, .chip:focus-visible, .event-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  #search::placeholder { color: var(--ink-muted); }
+
+  .month-heading {
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-secondary);
+    margin: 34px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .month-heading:first-of-type { margin-top: 0; }
+
+  .event {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .event-date {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    text-align: center;
+    padding-top: 2px;
+  }
+  .event-date .weekday {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .event-date .day {
+    display: block;
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .event-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+
+  .event-title {
+    margin: 0;
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .style-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .style-tag .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+  .event-meta {
+    margin: 5px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+  .event-meta .time {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .event-desc {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+    max-width: 62ch;
+  }
+
+  .event-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .event-link:hover { border-bottom-color: var(--accent); }
+
+  .event.is-cancelled { opacity: 0.72; }
+  .event.is-cancelled .event-title {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+  }
+  .cancel-mark {
+    color: var(--ink-muted);
+    margin-right: 6px;
+  }
+
+  .empty-state {
+    padding: 48px 4px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--divider);
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    max-width: 62ch;
+  }
+  footer a { color: var(--ink-secondary); }
+  footer p { margin: 0 0 8px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chip { transition: none; }
+  }
+
+  @media (max-width: 480px) {
+    .event { grid-template-columns: 44px 1fr; gap: 12px; }
+    .event-date .day { font-size: 20px; }
+    .meta-updated { margin-left: 0; flex-basis: 100%; }
+  }
+</style>
+
+<div class="page">
+  <header>
+    <p class="eyebrow">Madison, Wisconsin · Public Dance Calendar</p>
+    <h1 class="title">The Dance Card</h1>
+    <p class="tagline">
+      Public dance nights around Madison, pulled automatically from organizers'
+      own calendars and checked by hand before anything ships here.
+    </p>
+    <div class="meta-row">
+      <div class="meta-stat"><strong id="stat-count">0</strong><span>upcoming</span></div>
+      <div class="meta-stat"><strong id="stat-sources">0</strong><span id="stat-sources-label">sources</span></div>
+      <div class="meta-updated" id="stat-updated"></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="chips" id="chips"></div>
+    <input id="search" type="search" placeholder="Search title or venue…" aria-label="Search events" />
+  </div>
+
+  <div id="program"></div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+  const DATA = {"generated_at": "2026-07-27T22:34:38.812078+00:00", "count": 6, "events": [{"id": "2fc36b8ff1b5a858", "title": "Contra Dance: Band/Caller TBD", "description": "", "status": "scheduled", "start": "2026-07-28T19:30:00-05:00", "end": "2026-07-28T21:30:00-05:00", "date_key": "2026-07-28", "weekday": "Tue", "day": 28, "month": "Jul", "year": 2026, "time": "7:30 PM", "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA", "venue_address": "", "url": "https://www.madisoncontra.org/", "source": "madison_contra_dance", "music_type": "contra_folk", "music_type_confirmed": false, "confidence": null}, {"id": "2156758a35cac3ca", "title": "NO Contra Dance - Fall Primary Election", "description": "City of Madison election website", "status": "cancelled", "start": "2026-08-11T19:30:00-05:00", "end": "2026-08-11T21:30:00-05:00", "date_key": "2026-08-11", "weekday": "Tue", "day": 11, "month": "Aug", "year": 2026, "time": "7:30 PM", "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA", "venue_address": "", "url": "https://www.madisoncontra.org/", "source": "madison_contra_dance", "music_type": "contra_folk", "music_type_confirmed": false, "confidence": null}, {"id": "dae942e386d2b4f6", "title": "Contra Dance: Band/Caller TBD", "description": "", "status": "scheduled", "start": "2026-08-18T19:30:00-05:00", "end": "2026-08-18T21:30:00-05:00", "date_key": "2026-08-18", "weekday": "Tue", "day": 18, "month": "Aug", "year": 2026, "time": "7:30 PM", "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA", "venue_address": "", "url": "https://www.madisoncontra.org/", "source": "madison_contra_dance", "music_type": "contra_folk", "music_type_confirmed": false, "confidence": null}, {"id": "5fcb8ac61a5b9bc3", "title": "Squirrel Moon", "description": "See squirrelmoon.org for details!", "status": "scheduled", "start": "2026-09-18T00:00:00+00:00", "end": "2026-09-21T00:00:00+00:00", "date_key": "2026-09-18", "weekday": "Fri", "day": 18, "month": "Sep", "year": 2026, "time": "12:00 AM", "venue_name": "Folklore Village, 3210 Co Rd BB, Dodgeville, WI 53533, USA", "venue_address": "", "url": "https://www.madisoncontra.org/", "source": "madison_contra_dance", "music_type": "contra_folk", "music_type_confirmed": false, "confidence": null}, {"id": "3f90d9ba9a4bc5ec", "title": "Contra Dance: Band/Caller TBD", "description": "", "status": "scheduled", "start": "2026-09-30T00:30:00+00:00", "end": "2026-09-30T02:30:00+00:00", "date_key": "2026-09-30", "weekday": "Wed", "day": 30, "month": "Sep", "year": 2026, "time": "12:30 AM", "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA", "venue_address": "", "url": "https://www.madisoncontra.org/", "source": "madison_contra_dance", "music_type": "contra_folk", "music_type_confirmed": false, "confidence": null}, {"id": "d441bde46360534f", "title": "NO Contra Dance - election date", "description": "", "status": "cancelled", "start": "2026-11-03T19:30:00-06:00", "end": "2026-11-03T21:30:00-06:00", "date_key": "2026-11-03", "weekday": "Tue", "day": 3, "month": "Nov", "year": 2026, "time": "7:30 PM", "venue_name": "Wil-Mar Neighborhood Center, 504 S Brearly St, Madison, WI 53703, USA", "venue_address": "", "url": "https://www.madisoncontra.org/", "source": "madison_contra_dance", "music_type": "contra_folk", "music_type_confirmed": false, "confidence": null}]};
+
+  // Fixed categorical order — mirrors the CVD-validated 8-hue set. "other"
+  // stays a neutral dot rather than an invented 9th hue.
+  const STYLE_META = [
+    ["west_coast_swing", "West Coast Swing", "#2a78d6", "#3987e5"],
+    ["lindy_hop_swing", "Lindy Hop / Swing", "#eb6834", "#d95926"],
+    ["salsa_latin", "Salsa & Latin", "#1baf7a", "#199e70"],
+    ["ballroom_standard", "Ballroom", "#eda100", "#c98500"],
+    ["ballroom_latin", "Ballroom", "#eda100", "#c98500"],
+    ["contra_folk", "Contra & Folk", "#e87ba4", "#d55181"],
+    ["blues_fusion", "Blues & Fusion", "#008300", "#008300"],
+    ["tango_argentine", "Argentine Tango", "#4a3aa7", "#9085e9"],
+    ["square_line_dance", "Square & Line Dance", "#e34948", "#e66767"],
+  ];
+  const STYLE_MAP = new Map(STYLE_META.map(([id, label, light, dark]) => [id, { label, light, dark }]));
+
+  function isDark() {
+    const stamped = document.documentElement.getAttribute("data-theme");
+    if (stamped === "dark") return true;
+    if (stamped === "light") return false;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  function styleFor(id) {
+    return STYLE_MAP.get(id) || { label: "Other", light: null, dark: null };
+  }
+
+  function dotColor(id) {
+    const meta = styleFor(id);
+    const hex = isDark() ? meta.dark : meta.light;
+    return hex || "var(--ink-muted)";
+  }
+
+  function escapeHtml(s) {
+    const div = document.createElement("div");
+    div.textContent = s == null ? "" : String(s);
+    return div.innerHTML;
+  }
+
+  const state = { filter: "all", query: "" };
+
+  function buildChips() {
+    const present = new Map();
+    for (const e of DATA.events) {
+      if (e.status === "cancelled") continue;
+      const meta = styleFor(e.music_type);
+      present.set(e.music_type, (present.get(e.music_type) || 0) + 1);
+    }
+    const order = [...new Map(STYLE_META.map(([id]) => [id, true])).keys()].filter((id) => present.has(id));
+    for (const id of present.keys()) {
+      if (!order.includes(id)) order.push(id); // "other" or anything unmapped
+    }
+
+    const chips = document.getElementById("chips");
+    chips.innerHTML = "";
+
+    const allChip = document.createElement("button");
+    allChip.className = "chip" + (state.filter === "all" ? " is-active" : "");
+    allChip.textContent = `All · ${[...present.values()].reduce((a, b) => a + b, 0)}`;
+    allChip.addEventListener("click", () => { state.filter = "all"; render(); });
+    chips.appendChild(allChip);
+
+    for (const id of order) {
+      const meta = styleFor(id);
+      const chip = document.createElement("button");
+      chip.className = "chip" + (state.filter === id ? " is-active" : "");
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      dot.style.background = dotColor(id);
+      chip.appendChild(dot);
+      chip.appendChild(document.createTextNode(meta.label));
+      const count = document.createElement("span");
+      count.className = "count";
+      count.textContent = present.get(id);
+      chip.appendChild(count);
+      chip.addEventListener("click", () => { state.filter = id; render(); });
+      chips.appendChild(chip);
+    }
+  }
+
+  function matchesFilter(e) {
+    if (state.filter === "all") return true;
+    return e.music_type === state.filter;
+  }
+
+  function matchesQuery(e) {
+    if (!state.query) return true;
+    const haystack = `${e.title} ${e.venue_name}`.toLowerCase();
+    return haystack.includes(state.query);
+  }
+
+  function monthLabel(e) {
+    return `${e.month} ${e.year}`;
+  }
+
+  function renderEvent(e) {
+    const art = document.createElement("article");
+    art.className = "event" + (e.status === "cancelled" ? " is-cancelled" : "");
+
+    const dateCol = document.createElement("div");
+    dateCol.className = "event-date";
+    dateCol.innerHTML = `<span class="weekday">${escapeHtml(e.weekday)}</span><span class="day">${e.day}</span>`;
+    art.appendChild(dateCol);
+
+    const body = document.createElement("div");
+
+    if (e.status === "cancelled") {
+      body.innerHTML = `<h3 class="event-title"><span class="cancel-mark">&#10005;</span>${escapeHtml(e.title)}</h3>
+        <p class="event-meta">${escapeHtml(e.venue_name)}</p>`;
+    } else {
+      const meta = styleFor(e.music_type);
+      const showTime = e.time !== "12:00 AM";
+      body.innerHTML = `
+        <div class="event-head">
+          <h3 class="event-title">${escapeHtml(e.title)}</h3>
+          <span class="style-tag"><span class="dot" style="background:${dotColor(e.music_type)}"></span>${escapeHtml(meta.label)}</span>
+        </div>
+        <p class="event-meta">${showTime ? `<span class="time">${escapeHtml(e.time)}</span> · ` : ""}${escapeHtml(e.venue_name)}</p>
+        ${e.description ? `<p class="event-desc">${escapeHtml(e.description)}</p>` : ""}
+        <a class="event-link" href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">View listing &#8599;</a>
+      `;
+    }
+    art.appendChild(body);
+    return art;
+  }
+
+  function render() {
+    buildChips();
+
+    const program = document.getElementById("program");
+    program.innerHTML = "";
+
+    const filtered = DATA.events.filter((e) => matchesFilter(e) && matchesQuery(e));
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No dances match those filters — try clearing them.";
+      program.appendChild(empty);
+      return;
+    }
+
+    let currentMonth = null;
+    for (const e of filtered) {
+      const label = monthLabel(e);
+      if (label !== currentMonth) {
+        currentMonth = label;
+        const heading = document.createElement("h2");
+        heading.className = "month-heading";
+        heading.textContent = label;
+        program.appendChild(heading);
+      }
+      program.appendChild(renderEvent(e));
+    }
+  }
+
+  document.getElementById("search").addEventListener("input", (ev) => {
+    state.query = ev.target.value.trim().toLowerCase();
+    render();
+  });
+
+  const scheduledCount = DATA.events.filter((e) => e.status !== "cancelled").length;
+  document.getElementById("stat-count").textContent = scheduledCount;
+  const sources = new Set(DATA.events.map((e) => e.source));
+  document.getElementById("stat-sources").textContent = sources.size;
+  document.getElementById("stat-sources-label").textContent = sources.size === 1 ? "source" : "sources";
+  document.getElementById("stat-updated").textContent = "Updated " + new Date(DATA.generated_at).toLocaleString(undefined, {
+    dateStyle: "medium", timeStyle: "short",
+  });
+  document.getElementById("footer").innerHTML = `
+    <p>Times as published by each organizer — confirm directly before heading out, especially anything marked
+    "Band/Caller TBD." Descriptions are stripped of any HTML from the source calendar.</p>
+    <p>Generated automatically by the <code>madison-dance</code> pipeline from public calendars.</p>
+  `;
+
+  render();
+
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+</script>
