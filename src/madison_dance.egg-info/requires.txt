@@ -1,0 +1,9 @@
+requests>=2.31
+icalendar>=5.0
+beautifulsoup4>=4.12
+pyyaml>=6.0
+click>=8.1
+python-dateutil>=2.9
+anthropic>=0.40
+voyageai>=0.3
+numpy>=1.26

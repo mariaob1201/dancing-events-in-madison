@@ -1,0 +1,2 @@
+[console_scripts]
+madison-dance = madison_dance.cli:cli

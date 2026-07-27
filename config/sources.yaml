@@ -1,0 +1,33 @@
+# Each entry is one pullable source. `type` selects the implementation in
+# src/madison_dance/sources/ (ical | html | eventbrite).
+#
+# Fill in real feed/page URLs you've found for Madison-area dance orgs — none
+# are pre-populated here since they need to be verified, not guessed.
+#
+# --- ical example -----------------------------------------------------------
+# - name: example_swing_club
+#   type: ical
+#   enabled: true
+#   url: "https://calendar.google.com/calendar/ical/REPLACE_ME/public/basic.ics"
+#   keywords: []   # only needed if the feed isn't dance-only, e.g. a shared venue calendar
+#
+# --- html recipe example (config-driven scraper, no code needed per site) --
+# - name: example_dance_studio
+#   type: html
+#   enabled: true
+#   url: "https://example.org/events"
+#   item_selector: ".event-item"
+#   venue_name: "Example Dance Studio"
+#   fields:
+#     title: ".event-title"
+#     start: ".event-date"
+#     url: "a.event-link"
+#     description: ".event-description"
+#
+# --- eventbrite example (only if you have a specific organizer id) ---------
+# - name: example_organizer
+#   type: eventbrite
+#   enabled: false
+#   organizer_id: "REPLACE_ME"
+
+sources: []

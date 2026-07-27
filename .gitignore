@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Derived/rebuildable — the raw snapshots in data/raw/ are the source of truth
+data/processed/*.db
+data/processed/*.db-journal

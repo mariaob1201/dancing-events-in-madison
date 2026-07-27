@@ -1,0 +1,14 @@
+# The closed set of labels the tagger is allowed to choose from.
+# Bumping `prompt_version` in tagging.py after editing this list will cause
+# already-tagged events to be re-tagged on the next `madison-dance tag` run.
+labels:
+  - west_coast_swing
+  - lindy_hop_swing
+  - salsa_latin
+  - ballroom_standard
+  - ballroom_latin
+  - contra_folk
+  - blues_fusion
+  - tango_argentine
+  - square_line_dance
+  - other
